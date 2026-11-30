@@ -13,6 +13,23 @@ import { snippets } from '@lib/snippets';
 		conversation logic.
 	</p>
 
+<h2 id="developer-feature-access">Developer Features access (planned)</h2>
+<p>The following access rules are planned for the Developer Features rollout. Standard embeds keep Liforma’s published player and controls. Customisation requires the experience owner to enable Developer Features for its workspace and launch an authorised integration. The same rules apply to JavaScript, Svelte, web components and widgets.</p>
+
+<table>
+<thead><tr><th>Operation</th><th>Planned access</th></tr></thead>
+<tbody>
+<tr><td><code>Experience.startSession()</code> with a published experience ID, <code>attach(&#123; container &#125;)</code>, lifecycle events such as <code>ready</code> and <code>started</code>, <code>end()</code> and <code>destroy()</code></td><td>Standard embed. Existing origin, distribution and access checks apply.</td></tr>
+<tr><td>Choose the host container’s dimensions or read the current interaction settings with <code>getInteraction()</code></td><td>Standard embed.</td></tr>
+<tr><td>Change dock or button appearance, placement or visibility with <code>chrome: false</code>, <code>startButton</code>, <code>theme</code>, <code>settingsButton</code>, <code>theatreButton</code>, <code>fullscreenButton</code>, <code>closeButton</code>, or <code>interaction.controls</code></td><td>Requires Developer Features, including at initial attachment.</td></tr>
+<tr><td>Update dock or button controls through <code>setInteraction()</code> or set widget chrome through <code>setWidgetChrome()</code></td><td>Requires Developer Features. The player keeps its existing controls if the change is denied.</td></tr>
+<tr><td>Supply conversation replies with <code>conversationProcessor</code> or drive the avatar with <code>speech.speak()</code> or <code>speech.play()</code></td><td>Requires Developer Features for publisher-driven conversation or presentation. Ordinary visitor interaction through the built-in controls stays available.</td></tr>
+<tr><td><code>POST /v1/browser-sessions</code> for standard branded play</td><td>Standard embed for approved origins. Restricted options still require an eligible integration.</td></tr>
+<tr><td><code>POST /v1/sessions</code> with a developer key</td><td>Requires Developer Features on the owning workspace, an authorised key and the appropriate scope.</td></tr>
+</tbody>
+</table>
+<p>For example, mounting an experience in a smaller container is standard. Hiding its microphone button requires Developer Features. The public embed keeps its Liforma branding and applicable notices even when its owner has enabled developer tools.</p>
+
 	<h2>Start a session</h2>
 	<CodeBlock code={snippets.jsStartSession} lang="javascript" filename="main.js" />
 
