@@ -1559,6 +1559,9 @@
 			"Session": {
 				"type": "object",
 				"properties": {
+					"developerOrigin": {
+						"type": "string"
+					},
 					"signInRequiredAt": {
 						"type": "string",
 						"format": "date-time",
@@ -1732,6 +1735,9 @@
 					"session": {
 						"type": "object",
 						"properties": {
+							"developerOrigin": {
+								"type": "string"
+							},
 							"signInRequiredAt": {
 								"type": "string",
 								"format": "date-time",
@@ -2318,6 +2324,11 @@
 							"$ref": "#/$defs/__schema0"
 						}
 					},
+					"integrationOrigin": {
+						"type": "string",
+						"maxLength": 2048,
+						"format": "uri"
+					},
 					"processorId": {
 						"type": "string",
 						"minLength": 1,
@@ -2414,7 +2425,7 @@
 						]
 					}
 				},
-				"description": "Server mint body — browser fields plus optional processorId and host context (user, metadata, variables, initialState)."
+				"description": "Server mint body with optional processorId and host context (user, metadata, variables, initialState). Send integrationOrigin for a registered developer integration on an allowed origin."
 			},
 			"SessionConversionRequest": {
 				"type": "object",

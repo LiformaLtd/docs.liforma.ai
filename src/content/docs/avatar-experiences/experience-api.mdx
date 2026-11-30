@@ -6,6 +6,8 @@ description: "Programmatic control over Avatar Experience sessions."
 import CodeBlock from '@components/CodeBlock.astro';
 import { snippets } from '@lib/snippets';
 
+<p>See <a href="/sdk-reference/developer-features">Developer Features</a> for standard embed operations, restricted options and workspace activation.</p>
+
 <h2>Overview</h2>
 	<p>
 		<code>Experience</code> is the primary JavaScript API. Use it when you need programmatic control
@@ -233,7 +235,8 @@ session.updateRuntimeContext({ account: { plan: 'Team' } });`}
 	</p>
 	<CodeBlock
 		code={`const experience = await Experience.startSession({
-  experienceId: '${snippets.experienceId}',
+  experienceId: 'YOUR_EXPERIENCE_ID',
+  sessionEndpoint: '/api/liforma-session',
   mode: 'presenter'
 });
 
@@ -297,6 +300,7 @@ await experience.attach({
 	</p>
 
 	<h3>Prerequisites</h3>
+ <p>Host-supplied speech and custom player controls require Developer Features and a launch signed for the embedding origin. Listening, session events and conversation reads are available on standard embeds. See the <a href="/sdk-reference/javascript">method access table</a>.</p>
 	<p>
 		Speech methods throw if the session has not started. Register <code>experience.on('started', …)</code>
 		(or the <code>onStart</code> option on <code>startSession</code>) and only call speech methods after

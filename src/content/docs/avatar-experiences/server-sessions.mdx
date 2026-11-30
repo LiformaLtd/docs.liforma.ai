@@ -7,6 +7,8 @@ import CodeBlock from '@components/CodeBlock.astro';
 import { externalLinks } from '@lib/navigation';
 	import { snippets } from '@lib/snippets';
 
+<p>See <a href="/sdk-reference/developer-features">Developer Features</a> for standard embed operations, restricted options and workspace activation.</p>
+
 <h2>What this is</h2>
 	<p>
 		A <strong>server session</strong> is minted by your backend with a developer
@@ -14,7 +16,9 @@ import { externalLinks } from '@lib/navigation';
 		is the <strong>preferred</strong> mint path whenever you can run server-side code.
 	</p>
 
-	<h2>When to use</h2>
+	<p>For widgets, custom player controls or host-supplied speech, use a <a href="/avatar-experiences/experience-widget/#mint-a-registered-widget-session">registered integration endpoint</a>. Its server-side configuration binds the launch to your experience and registered site origin.</p>
+
+ <h2>When to use</h2>
 	<ul>
 		<li>You have a backend (SvelteKit, Next.js, or any server)</li>
 		<li>Per-user session context or app-owned authorization</li>
