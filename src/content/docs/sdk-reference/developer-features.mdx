@@ -1,0 +1,27 @@
+---
+title: "Developer Features"
+description: "Workspace permissions for Liforma API and SDK integrations."
+---
+
+### Standard embed
+
+Use a published experience ID on an allowed website to mount the branded player, subscribe to lifecycle events, read interaction settings, resize the host container and dispose of the player. The same rules apply to JavaScript, framework components and the web component. Player buttons remain available to the viewer.
+
+### Requires Developer Features
+
+The owner of the experience’s workspace enables **Workspace → Settings → Developer** and accepts the Developer Terms. API Keys, Speech Pipeline and BYOK then appear under Developer. Existing workspace, project and key permissions still apply.
+
+| Operation | Access |
+| --- | --- |
+| Browser session mint, ordinary attach, lifecycle events, host sizing, getInteraction and teardown | Standard embed |
+| Attach with custom Start button, theme, feedback visibility, dock, button flags, interaction overrides or widget chrome | Requires Developer Features |
+| Change player controls through setInteraction or setWidgetChrome | Requires Developer Features |
+| Supply speech, streamed utterances or external audio | Requires Developer Features |
+| Issue and use workspace or project API keys, configure custom pipelines or BYOK | Requires Developer Features |
+| Configure allowed websites and publish an eligible default-pipeline experience | Standard workspace permissions |
+
+### Launch a developer integration
+
+Add your application's origin to the project's effective allowed websites. From your backend, call `POST /v1/sessions` with a scoped API key, the experience ID and `integrationOrigin`, for example `https://training.example.com`. Use the origin alone, without a path or trailing slash. Deliver the returned session and signed launch through your session endpoint. The hosted player binds developer controls to that origin and session. This registered integration omits the Liforma wordmark. A standard SDK mount on the same website retains it.
+
+A denied developer operation returns `DEVELOPER_FEATURES_REQUIRED` (HTTP 403 for API requests). For a standard embed, omit the restricted options and use the player’s built-in controls. Developer activation and player safeguards are separate settings.
