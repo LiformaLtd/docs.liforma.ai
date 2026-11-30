@@ -265,7 +265,8 @@ const experience = await Experience.startSession({
 await experience.attach({ container: '#avatar' });`,
 
 	jsPresenterSession: `const experience = await Experience.startSession({
-  experienceId: '${DEMO_EXPERIENCE_ID}',
+  experienceId: 'YOUR_EXPERIENCE_ID',
+  sessionEndpoint: '/api/liforma-session',
   mode: 'presenter'
 });
 
@@ -1193,7 +1194,8 @@ export function GalleryCard({ experience }) {
 
 <!-- WordPress / CMS friendly: corner placement without host CSS -->
 <liforma-experience-widget
-  experience-id="${DEMO_EXPERIENCE_ID}"
+  experience-id="YOUR_EXPERIENCE_ID"
+  session-endpoint="/api/liforma-session"
   alt="Talk to our barista"
   position="bottom-right"
   offset="16"
@@ -1206,7 +1208,8 @@ export function GalleryCard({ experience }) {
 </script>
 
 <ExperienceWidget
-  experienceId="${DEMO_EXPERIENCE_ID}"
+  experienceId="YOUR_EXPERIENCE_ID"
+  sessionEndpoint="/api/liforma-session"
   alt="Talk to our barista"
   position="bottom-right"
   offset={16}
@@ -1218,7 +1221,8 @@ export function GalleryCard({ experience }) {
 export function SiteWidget() {
   return (
     <ExperienceWidget
-      experienceId="${DEMO_EXPERIENCE_ID}"
+      experienceId="YOUR_EXPERIENCE_ID"
+      sessionEndpoint="/api/liforma-session"
       alt="Talk to our barista"
       position="bottom-right"
       offset={16}

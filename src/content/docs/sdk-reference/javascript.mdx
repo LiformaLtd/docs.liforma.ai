@@ -56,8 +56,6 @@ import { snippets } from '@lib/snippets';
 	<h2>Lifecycle</h2>
 	<CodeBlock
 		code={`await experience.attach({ container });
-experience.pause();
-experience.resume();
 await experience.end();`}
 		lang="javascript"
 	/>
@@ -79,56 +77,81 @@ await experience.end();`}
 				<th>Method</th>
 				<th>Returns</th>
 				<th>Purpose</th>
+    <th>Access</th>
 			</tr>
 		</thead>
 		<tbody>
 			<tr>
-				<td><code>speak(options)</code></td>
+				<td><code>speech.speak(options)</code></td>
 				<td><code>Promise&lt;SpeechResult&gt;</code></td>
-				<td>Animated character speech (<code>text</code>, optional <code>characterId</code>, <code>behavior</code>)</td>
+				<td>Animated character speech (<code>text</code>, optional <code>characterId</code>, <code>queue</code>)</td>
+    <td>Developer Features</td>
 			</tr>
 			<tr>
 				<td><code>startListening()</code></td>
 				<td><code>Promise&lt;void&gt;</code></td>
 				<td>Open the listening gate. The session must be manual, which a host sets with <code>microphoneActivation: 'tap_to_talk'</code> or <code>'push_to_talk'</code>.</td>
+    <td>Standard</td>
 			</tr>
 			<tr>
 				<td><code>stopListening()</code></td>
 				<td><code>Promise&lt;UtteranceResult&gt;</code></td>
 				<td>Close gate and finalize utterance</td>
+    <td>Standard</td>
 			</tr>
 			<tr>
 				<td><code>listenOnce(options?)</code></td>
 				<td><code>Promise&lt;UtteranceResult&gt;</code></td>
 				<td>One automatic end-of-speech capture (<code>speechInputMode: 'auto'</code>)</td>
+    <td>Standard</td>
 			</tr>
 			<tr>
 				<td><code>submitUserMessage(&#123; text &#125;)</code></td>
 				<td><code>Promise&lt;void&gt;</code></td>
 				<td>Submit a host-typed user turn. Resolves when the player queues it. Requires <code>allowTextInput</code>.</td>
+    <td>Standard</td>
 			</tr>
 			<tr>
 				<td><code>toggleSettings()</code></td>
 				<td><code>void</code></td>
 				<td>Toggle the player settings panel (microphone, speakers, listening mode, language).</td>
+    <td>Standard</td>
 			</tr>
 			<tr>
 				<td><code>getConversation()</code></td>
 				<td><code>readonly ConversationMessage[]</code></td>
 				<td>Flat ordered session history snapshot</td>
+    <td>Standard</td>
 			</tr>
 			<tr>
 				<td><code>getLastTurn()</code></td>
 				<td><code>readonly ConversationMessage[]</code></td>
 				<td>Messages in the latest turn</td>
+    <td>Standard</td>
 			</tr>
 			<tr>
 				<td><code>focusCharacter(characterId)</code></td>
 				<td><code>Promise&lt;void&gt;</code></td>
 				<td>Presentation-only focus on a multi-Character node; no-op on single-Character nodes</td>
+    <td>Standard</td>
 			</tr>
 		</tbody>
 	</table>
+
+### Other SDK methods
+
+| Methods | Access | Behavior |
+| --- | --- | --- |
+| `Experience.startSession()`, `attach()` | Standard for ordinary branded embeds | A widget, custom buttons, dock, theme, hidden feedback or interaction overrides require a registered developer launch. |
+| `getSession()`, `on()`, `end()`, `destroy()` | Standard | Read the public session, subscribe or tear down. The player returned by attach also exposes `on('close')`, `close()` and `destroy()`. |
+| `getManifest()` | Standard, deprecated | Always returns null. Use `getSession()` for the public summary. |
+| `getInteraction()`, `setInteraction({})` | Standard | Read the active settings. Supplying overrides to `setInteraction(patch)` requires Developer Features. |
+| `setWidgetChrome()` | Developer Features | Set the widget dock state. |
+| `speech.play()`, `speech.createUtterance()`, `speech.interrupt()` | Developer Features | Supply or interrupt host audio. An utterance’s `write()`, `setTranscript()`, `close()` and `cancel()` share this requirement. |
+| `setFit()`, `setStage()`, `setPipBackground()`, `setPipShadow()` | Standard | Update the stage presentation. |
+| `setTheatre()`, `setFullWindow()`, `toggleAudioSettings()` | Standard | Synchronize view state or open the built-in settings. |
+| `setRuntimeContext()`, `updateRuntimeContext()` | Standard | Supply context for managed conversations. |
+| `engage()`, `conversion()` | Standard | Record session engagement or a conversion. |
 
 	<h3>Session options</h3>
 	<p>
