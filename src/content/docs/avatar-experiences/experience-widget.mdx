@@ -68,7 +68,7 @@ import { snippets } from '@lib/snippets';
 	<CodeBlock code={snippets.svelteExperienceWidget} lang="svelte" filename="Widget.svelte" />
 	<CodeBlock code={snippets.reactExperienceWidget} lang="tsx" filename="SiteWidget.tsx" />
 
- <h2>Mint a registered widget session</h2>
+ <h2 id="mint-a-registered-widget-session">Mint a registered widget session</h2>
  <p>For a public, publisher-funded widget, configure the API key, experience ID and registered site origin on your backend. On a private site, check the visitor’s application session before minting. This SvelteKit route serves all three examples.</p>
  <CodeBlock lang="typescript" filename="src/routes/api/liforma-session/+server.ts" code={`import { env } from '$env/dynamic/private';
 import { json, type RequestHandler } from '@sveltejs/kit';
@@ -85,7 +85,14 @@ export const POST: RequestHandler = async ({ request, fetch }) => {
   const response = await fetch('https://api.liforma.ai/v1/sessions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + LIFORMA_API_KEY, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ experienceId: LIFORMA_EXPERIENCE_ID, integrationOrigin: INTEGRATION_ORIGIN })
+    body: JSON.stringify({
+      experienceId: LIFORMA_EXPERIENCE_ID,
+      integrationOrigin: INTEGRATION_ORIGIN,
+      mode: input.mode,
+      locale: input.locale,
+      speechInputMode: input.speechInputMode,
+      speechOnly: input.speechOnly
+    })
   });
   return new Response(response.body, { status: response.status,
     headers: { 'Content-Type': 'application/json', 'Cache-Control': 'private, no-store' } });
