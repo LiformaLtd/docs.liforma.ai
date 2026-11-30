@@ -13,10 +13,11 @@ The owner of the experience’s workspace enables **Workspace → Settings → D
 
 | Operation | Access |
 | --- | --- |
-| Browser session mint, ordinary attach, lifecycle events, host sizing, getInteraction and teardown | Standard embed |
+| Public experience preview and browser session mint, ordinary attach, lifecycle events, host sizing, getInteraction and teardown | Standard embed |
 | Attach with custom Start button, theme, feedback visibility, dock, button flags, interaction overrides or widget chrome | Requires Developer Features |
 | Change player controls through setInteraction or setWidgetChrome | Requires Developer Features |
 | Supply speech, streamed utterances or external audio | Requires Developer Features |
+| Mint registered integration sessions through `POST /v1/sessions` with `integrationOrigin` | Requires Developer Features |
 | Issue and use workspace or project API keys, configure custom pipelines or BYOK | Requires Developer Features |
 | Configure allowed websites and publish an eligible default-pipeline experience | Standard workspace permissions |
 
@@ -25,3 +26,5 @@ The owner of the experience’s workspace enables **Workspace → Settings → D
 Add your application's origin to the project's effective allowed websites. From your backend, call `POST /v1/sessions` with a scoped API key, the experience ID and `integrationOrigin`, for example `https://training.example.com`. Use the origin alone, without a path or trailing slash. Deliver the returned session and signed launch through your session endpoint. The hosted player binds developer controls to that origin and session. This registered integration omits the Liforma wordmark. A standard SDK mount on the same website retains it.
 
 A denied developer operation returns `DEVELOPER_FEATURES_REQUIRED` (HTTP 403 for API requests). For a standard embed, omit the restricted options and use the player’s built-in controls. Developer activation and player safeguards are separate settings.
+
+The [JavaScript SDK reference](/sdk-reference/javascript) lists access by method. The [widget guide](/avatar-experiences/experience-widget) includes a registered session endpoint and examples for HTML, Svelte and React.

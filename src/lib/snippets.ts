@@ -42,7 +42,8 @@ export function Lesson() {
     <>
       <Experience
         ref={experienceRef}
-        experienceId="${DEMO_EXPERIENCE_ID}"
+        experienceId="YOUR_EXPERIENCE_ID"
+        sessionEndpoint="/api/liforma-session"
         mode="presenter"
         microphoneActivation="tap_to_talk"
         onStarted={handleStarted}
@@ -94,7 +95,8 @@ export function Lesson() {
 
 <Experience
   bind:this={experience}
-  experienceId="${DEMO_EXPERIENCE_ID}"
+  experienceId="YOUR_EXPERIENCE_ID"
+  sessionEndpoint="/api/liforma-session"
   mode="presenter"
   microphoneActivation="tap_to_talk"
   onStarted={handleStarted}
@@ -147,7 +149,8 @@ export function Lesson() {
 
 <Experience
   bind:this={experience}
-  experienceId="${DEMO_EXPERIENCE_ID}"
+  experienceId="YOUR_EXPERIENCE_ID"
+  sessionEndpoint="/api/liforma-session"
   mode="presenter"
   speechInputMode="off"
   onStarted={speakIntro}
@@ -168,7 +171,8 @@ export function Lesson() {
 
 <Experience
   bind:this={experience}
-  experienceId="${DEMO_EXPERIENCE_ID}"
+  experienceId="YOUR_EXPERIENCE_ID"
+  sessionEndpoint="/api/liforma-session"
   speechOnly
   mode="presenter"
   speechInputMode="off"
@@ -186,7 +190,8 @@ export function Lesson() {
 	jsPresenterSpeechOnly: `import { Experience } from '@liforma/client';
 
 const experience = await Experience.startSession({
-  experienceId: '${DEMO_EXPERIENCE_ID}',
+  experienceId: 'YOUR_EXPERIENCE_ID',
+  sessionEndpoint: '/api/liforma-session',
   speechOnly: true,
   mode: 'presenter',
   speechInputMode: 'off'
@@ -201,7 +206,8 @@ await experience.attach({ container: '#voice-shell' });`,
 	jsPresenterAvatar: `import { Experience } from '@liforma/client';
 
 const experience = await Experience.startSession({
-  experienceId: '${DEMO_EXPERIENCE_ID}',
+  experienceId: 'YOUR_EXPERIENCE_ID',
+  sessionEndpoint: '/api/liforma-session',
   mode: 'presenter',
   speechInputMode: 'off'
 });
@@ -909,7 +915,8 @@ async function finishPracticeTurn(line) {
 
 <Experience
   bind:this={experience}
-  experienceId="${DEMO_EXPERIENCE_ID}"
+  experienceId="YOUR_EXPERIENCE_ID"
+  sessionEndpoint="/api/liforma-session"
   mode="presenter"
   microphoneActivation="tap_to_talk"
   onStarted={playTutorLine}
@@ -920,7 +927,8 @@ async function finishPracticeTurn(line) {
 <p>{feedback}</p>`,
 
 	jsListenOnce: `const experience = await Experience.startSession({
-  experienceId: '${DEMO_EXPERIENCE_ID}',
+  experienceId: 'YOUR_EXPERIENCE_ID',
+  sessionEndpoint: '/api/liforma-session',
   mode: 'presenter',
   speechInputMode: 'auto'
 });
@@ -947,7 +955,8 @@ experience.on('userSpeechStarted', () => micIndicator.classList.add('active'));
 experience.on('userSpeechEnded', () => micIndicator.classList.remove('active'));`,
 
 	jsConversationProcessor: `const experience = await Experience.startSession({
-  experienceId: '${DEMO_EXPERIENCE_ID}',
+  experienceId: 'YOUR_EXPERIENCE_ID',
+  sessionEndpoint: '/api/liforma-session',
   mode: 'conversation',
   speechInputMode: 'auto',
   conversationProcessor: async ({ text, conversation, signal }) => {
