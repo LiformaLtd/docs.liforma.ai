@@ -34,6 +34,9 @@ import { snippets } from '@lib/snippets';
 	<CodeBlock code={snippets.jsStartSession} lang="javascript" filename="main.js" />
 
 	<h2>Session inputs</h2>
+	<h3>Optional age confirmation (planned)</h3>
+	<p>Most integrations can omit <code>ageChecked</code>. A host can pass <code>ageChecked: "18+"</code> when creating a session to confirm that the current participant meets that threshold. Omission means that the host has supplied no age confirmation. Ordinary play continues when the selected features have no age requirement.</p>
+	<p>A feature or pipeline that explicitly requires this confirmation, such as an otherwise eligible Gemini API deployment, returns <code>AGE_CONFIRMATION_REQUIRED</code> to the host before activation if it is missing. In application-managed mode the player leaves age collection to the host. Deployment eligibility and any stronger evidence requirements still apply. Pass the value for the admitted participant on each applicable session. Keep it out of shareable embed snippets. This field leaves the Healthy Play management setting unchanged.</p>
 	<table>
 		<thead>
 			<tr>
