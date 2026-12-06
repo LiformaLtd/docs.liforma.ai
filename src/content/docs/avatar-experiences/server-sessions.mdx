@@ -41,6 +41,29 @@ Your frontend  ←  sessionEndpoint (preferred)  ←  SDK</pre>
 	<p>Call the Liforma API with your developer API key. Never expose the key to the browser.</p>
 	<CodeBlock code={snippets.sessionsCurl} lang="bash" />
 
+	<h3>Player safeguards on a registered integration</h3>
+	<p>
+		Pass <code>integrationOrigin</code> when minting for a registered developer integration.
+		Use the exact allowed origin, for example <code>https://training.example.com</code>.
+		Official Liforma experiences and standard embeds keep Liforma safeguards, including when
+		the same project also powers a developer integration.
+	</p>
+	<p>
+		As application-managed delivery rolls out, the player uses the project's setting under
+		<strong>Workspace → Developer → Player safeguards</strong>. Projects inherit the workspace
+		default unless the owner sets an override. For Liforma-managed play, supply a stable
+		<code>user.id</code> for a known user or reuse an <code>anonymousBrowserToken</code> for
+		a guest across sessions. Generate the guest token once per browser from 32 random bytes encoded as unpadded
+		base64url (43 characters). A managed session that needs to track play time returns
+		<code>PLAY_IDENTITY_REQUIRED</code> if it cannot identify the player.
+	</p>
+	<p>
+		Choosing <strong>Managed by your application</strong> turns off Liforma's voluntary
+		AI notices, reminders and Healthy Play schedule for that integration. Your organisation
+		remains responsible for compliance in the territories where it deploys the experience
+		under either setting.
+	</p>
+
 	<h2>2. Pass to the client</h2>
 	<p>Recommended: use a same-origin <code>sessionEndpoint</code> so credentials never touch SSR HTML.</p>
 	<h3>Svelte</h3>
