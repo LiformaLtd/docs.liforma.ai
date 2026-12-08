@@ -1204,7 +1204,6 @@ export function GalleryCard({ experience }) {
 <!-- WordPress / CMS friendly: corner placement without host CSS -->
 <liforma-experience-widget
   experience-id="YOUR_EXPERIENCE_ID"
-  session-endpoint="/api/liforma-session"
   alt="Talk to our barista"
   position="bottom-right"
   offset="16"
@@ -1218,7 +1217,6 @@ export function GalleryCard({ experience }) {
 
 <ExperienceWidget
   experienceId="YOUR_EXPERIENCE_ID"
-  sessionEndpoint="/api/liforma-session"
   alt="Talk to our barista"
   position="bottom-right"
   offset={16}
@@ -1231,7 +1229,6 @@ export function SiteWidget() {
   return (
     <ExperienceWidget
       experienceId="YOUR_EXPERIENCE_ID"
-      sessionEndpoint="/api/liforma-session"
       alt="Talk to our barista"
       position="bottom-right"
       offset={16}

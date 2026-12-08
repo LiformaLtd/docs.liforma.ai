@@ -17,7 +17,7 @@ import { snippets } from '@lib/snippets';
 		cheap) and from a full-page <code>&lt;Experience&gt;</code> embed.
 	</p>
 	<p>
-		Enable Developer Features in the experience owner’s workspace and register the embedding site’s exact origin under allowed websites. Use your own experience ID in the widget and configure a same-origin session endpoint as shown below. On mount the widget calls
+		Publish an experience with the default Liforma speech pipeline, add your site to its allowed websites, and pass its experience ID to the widget. On mount the widget calls
 		<code>GET /v1/experiences/&#123;id&#125;/preview</code> to load gallery thumb plates — no API key
 		and no origin allowlist. Session mint and allowlist checks happen only when the user expands.
 	</p>
@@ -69,7 +69,7 @@ import { snippets } from '@lib/snippets';
 	<CodeBlock code={snippets.reactExperienceWidget} lang="tsx" filename="SiteWidget.tsx" />
 
  <h2 id="mint-a-registered-widget-session">Mint a registered widget session</h2>
- <p>For a public, publisher-funded widget, configure the API key, experience ID and registered site origin on your backend. On a private site, check the visitor’s application session before minting. This SvelteKit route serves all three examples.</p>
+ <p>For a widget that uses restricted options such as custom player controls or host-supplied speech, enable Developer Features in Workspace Settings and configure the API key, experience ID and registered site origin on your backend. On a private site, check the visitor’s application session before minting. Point the widget’s <code>sessionEndpoint</code> at your backend route.</p>
  <CodeBlock lang="typescript" filename="src/routes/api/liforma-session/+server.ts" code={`import { env } from '$env/dynamic/private';
 import { json, type RequestHandler } from '@sveltejs/kit';
 
