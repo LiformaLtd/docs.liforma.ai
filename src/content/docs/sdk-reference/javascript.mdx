@@ -142,11 +142,11 @@ await experience.end();`}
 
 | Methods | Access | Behavior |
 | --- | --- | --- |
-| `Experience.startSession()`, `attach()` | Standard for ordinary branded embeds | A widget, custom buttons, dock, theme, hidden feedback or interaction overrides require a registered developer launch. |
+| `Experience.startSession()`, `attach()` | Standard for ordinary branded embeds | The built-in floating widget supports public browser sessions. Custom buttons, theme, hidden feedback or interaction overrides require a registered developer launch. |
 | `getSession()`, `on()`, `end()`, `destroy()` | Standard | Read the public session, subscribe or tear down. The player returned by attach also exposes `on('close')`, `close()` and `destroy()`. |
 | `getManifest()` | Standard, deprecated | Always returns null. Use `getSession()` for the public summary. |
 | `getInteraction()`, `setInteraction({})` | Standard | Read the active settings. Supplying overrides to `setInteraction(patch)` requires Developer Features. |
-| `setWidgetChrome()` | Developer Features | Set the widget dock state. |
+| `setWidgetChrome()` | Standard widget | Set the widget dock state. |
 | `speech.play()`, `speech.createUtterance()`, `speech.interrupt()` | Developer Features | Supply or interrupt host audio. An utterance’s `write()`, `setTranscript()`, `close()` and `cancel()` share this requirement. |
 | `setFit()`, `setStage()`, `setPipBackground()`, `setPipShadow()` | Standard | Update the stage presentation. |
 | `setTheatre()`, `setFullWindow()`, `toggleAudioSettings()` | Standard | Synchronize view state or open the built-in settings. |
