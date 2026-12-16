@@ -25,6 +25,12 @@ The owner of the experience’s workspace enables **Workspace → Settings → D
 
 Add your application's origin to the project's effective allowed websites. From your backend, call `POST /v1/sessions` with a scoped API key, the experience ID and `integrationOrigin`, for example `https://training.example.com`. Use the origin alone, without a path or trailing slash. Deliver the returned session and signed launch through your session endpoint. The hosted player binds developer controls to that origin and session. This registered integration omits the Liforma wordmark. A standard SDK mount on the same website retains it.
 
+### Workspace wordmark
+
+With Developer Features enabled, owners can upload, replace or remove a public wordmark in Organization → Workspace identity. Choose a horizontal PNG, JPEG or WebP up to 5 MB. A transparent PNG works well on both light and dark players. New registered launches display this image in greyscale by default. Without an upload, registered integrations remain unbranded.
+
+Set `wordmarkTone` to `'colour'` on the widget, Experience component or session attach options to retain the original colours. Use `wordmark-tone="colour"` on web components. The SDK accepts a tone only. The signed session provides the workspace asset.
+
 A denied developer operation returns `DEVELOPER_FEATURES_REQUIRED` (HTTP 403 for API requests). For a standard embed, omit the restricted options and use the player’s built-in controls. Developer activation and player safeguards are separate settings.
 
 The [JavaScript SDK reference](/sdk-reference/javascript) lists access by method. The [widget guide](/avatar-experiences/experience-widget) includes a registered session endpoint and examples for HTML, Svelte and React.

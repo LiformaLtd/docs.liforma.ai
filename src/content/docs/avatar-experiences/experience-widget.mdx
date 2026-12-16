@@ -64,6 +64,14 @@ import { snippets } from '@lib/snippets';
 	</p>
 	<CodeBlock code={snippets.htmlExperienceWidget} lang="html" filename="index.html" />
 
+	<h2>Player wordmark</h2>
+	<p>The wordmark starts in greyscale. Set <code>wordmark-tone="colour"</code> on the web component
+	or <code>wordmarkTone="colour"</code> in Svelte or React to show its original colours.
+	In JavaScript, pass <code>wordmarkTone</code> to the widget or session attach options.</p>
+	<p>Standard embeds display Liforma. For a registered integration, a workspace owner can upload a
+	horizontal wordmark under Organization → Workspace identity after enabling Developer Features.
+	Use the session endpoint below. The signed launch supplies the image, so no external image URL is needed.</p>
+
 	<h2>Svelte / React</h2>
 	<CodeBlock code={snippets.svelteExperienceWidget} lang="svelte" filename="Widget.svelte" />
 	<CodeBlock code={snippets.reactExperienceWidget} lang="tsx" filename="SiteWidget.tsx" />
