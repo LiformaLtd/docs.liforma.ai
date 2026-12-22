@@ -41,7 +41,7 @@ import { externalLinks } from '@lib/navigation';
 	<CodeBlock code={snippets.cdnScriptTag} lang="html" />
 
 	<h2>2. Embed</h2>
-	<p>This is the entire client-side integration (browser mint via allowed origins):</p>
+	<p>Choose one example. The HTML version includes the CDN script, so add it only once.</p>
 
 	<h3>Svelte</h3>
 	<CodeBlock code={snippets.svelteHelloWorld} lang="svelte" filename="App.svelte" />
@@ -53,7 +53,7 @@ import { externalLinks } from '@lib/navigation';
 	</p>
 	<CodeBlock code={snippets.reactHelloWorld} lang="tsx" filename="Demo.tsx" />
 
-	<h3>Web component</h3>
+	<h3>HTML</h3>
 	<CodeBlock code={snippets.webComponentHelloWorld} lang="html" filename="index.html" />
 
 	<p>
@@ -63,9 +63,11 @@ import { externalLinks } from '@lib/navigation';
 		<a href="/avatar-experiences/nextjs">Next.js</a>.
 	</p>
 
+	<p><a href={snippets.examplesUrl}>Developer examples</a></p>
+
 	<h2>3. Run</h2>
 	<p>
-		Open your app. The SDK mints a Session Launch and starts the runtime.
+		Open your app and select <strong>Play</strong>. With <code>preview</code>, the image appears first. The SDK requests a session and loads the player when you press Play.
 		Allowlist your production origin in the
 		<a href={externalLinks.app} target="_blank" rel="noopener noreferrer">developer portal</a>
 		(<code>app.liforma.ai</code> → your project → Origins) so browser embeds work on your domain.

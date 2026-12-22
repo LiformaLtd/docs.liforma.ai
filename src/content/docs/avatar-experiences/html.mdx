@@ -23,10 +23,12 @@ import { snippets } from '@lib/snippets';
 	<h2>Basic usage</h2>
 	<p>
 		Add the CDN script (normally in <code>&lt;head&gt;</code>), then the custom element inside a sized
-		container. The SDK mints a public session from your <code>experience-id</code> and mounts the
-		hosted player.
+		container. With <code>preview</code>, visitors see an image and a Play button. Selecting Play requests a session and loads the hosted player.
 	</p>
 	<CodeBlock code={snippets.htmlExperienceHelloWorld} lang="html" filename="index.html" />
+
+	<p>In the HTML tab, open <strong>Advanced options</strong> to change the preview. Keep the still image for the lightest initial load. Add <code>parallax="idle"</code> alongside <code>preview</code> to load the layers after page load during idle time, or use <code>parallax="immediate"</code> to request them right away. Remove both attributes to load the player immediately.</p>
+	<p><a href={snippets.examplesUrl}>Developer examples</a></p>
 
 	<h2>Prerequisites</h2>
 	<ul>

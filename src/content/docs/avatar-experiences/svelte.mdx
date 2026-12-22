@@ -15,12 +15,14 @@ import { snippets } from '@lib/snippets';
 
 	<h2>Basic usage</h2>
 	<p>
-		For a standard embed, pass <code>experienceId</code> (and optional session options). The component
+		For a standard embed, pass <code>experienceId</code> (and optional session options). With <code>preview</code>, the visitor sees a Play button first. After the click, the component
 		mints the session, attaches the player, and runs the experience according to
 		<code>mode</code> and <code>speechInputMode</code>. You do not need
 		<code>bind:this</code> unless your app must drive speech or listening from its own UI.
 	</p>
 	<CodeBlock code={snippets.svelteHelloWorld} lang="svelte" filename="App.svelte" />
+	<p>Use <code>preview</code> for a still image and Play button. For motion, use <code>{'preview={{ parallax: "idle" }}'}</code> to load the layers after page load when the browser is idle. Choose <code>immediate</code> to request the layers right away. Omit <code>preview</code> to load the player on mount.</p>
+	<p><a href={snippets.examplesUrl}>Developer examples</a></p>
 
 	<h2>Host-controlled speech and listening</h2>
 	<p>
@@ -390,7 +392,7 @@ import { snippets } from '@lib/snippets';
 	</p>
 	<CodeBlock
 		code={`<div style="width: 400px; height: 600px;">
-  <Experience experienceId="${snippets.experienceId}" />
+  <Experience experienceId="${snippets.experienceId}" preview />
 </div>`}
 		lang="svelte"
 	/>

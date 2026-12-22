@@ -1,12 +1,9 @@
 ---
 import HomeSearch from '../components/HomeSearch.astro';
-import { DEMO_EXPERIENCE_ID, externalLinks } from '../lib/navigation';
+import { externalLinks } from '../lib/navigation';
 
-const helloWorld = `import { Experience } from '@liforma/client/react';
-
-export function Demo() {
-  return <Experience experienceId="${DEMO_EXPERIENCE_ID}" />;
-}`;
+import { snippets } from '../lib/snippets';
+const helloWorld = snippets.reactHelloWorld;
 ---
 
 <!doctype html>
@@ -94,9 +91,9 @@ export function Demo() {
         </div>
 
         <p class="hero-note">
-          Same component surface in Svelte, React, and Next.js. Liforma mints a Session Launch,
-          starts the player runtime, and renders your avatar — audio, speech, animation, and
-          lifecycle included. Coding agents: start at <a href="/llms.txt">llms.txt</a>.
+          Visitors see a preview first. Selecting Play starts the session and loads the avatar.
+          <a href={snippets.examplesUrl}>Developer examples</a> include HTML, Svelte, React and Next.js.
+          Coding agents can start with <a href="/llms.txt">llms.txt</a>.
         </p>
       </div>
     </main>
@@ -166,7 +163,9 @@ export function Demo() {
       const button = event.currentTarget;
       if (!(button instanceof HTMLButtonElement)) return;
       try {
-        await navigator.clipboard.writeText("import { Experience } from '@liforma/client/react';\n\nexport function Demo() {\n  return <Experience experienceId=\"exp_t0i7acmq\" />;\n}");
+        const text = document.querySelector('.hero-code code')?.textContent;
+        if (!text) throw new Error('Missing embed example');
+        await navigator.clipboard.writeText(text);
         button.textContent = 'Copied';
         setTimeout(() => button.textContent = 'Copy', 2000);
       } catch {}
