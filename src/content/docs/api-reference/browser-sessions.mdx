@@ -8,6 +8,9 @@ import { snippets } from '@lib/snippets';
 
 <p>See <a href="/sdk-reference/developer-features">Developer Features</a> for standard embed operations, restricted options and workspace activation.</p>
 
+<h2>Direct Character playback</h2>
+<p>Send <code>projectId</code> and <code>characterId</code> with the actual browser Origin. The project must allow public embeds and your website. Omit <code>integrationOrigin</code>. See the <a href="/sdk-reference/character/">Character reference</a> for Set options and the <a href="/guides/character/">integration guide</a>. The Experience examples below use a separate request shape.</p>
+
 <h2>POST /v1/browser-sessions</h2>
 	<p>
 		Called by the SDK for <a href="/avatar-experiences/browser-embeds">browser embeds</a> when you

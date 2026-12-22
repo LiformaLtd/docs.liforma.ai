@@ -96,6 +96,7 @@ export default defineConfig({
           label: 'Guides',
           items: [
             'guides/embed',
+            'guides/character',
             'guides/browser-embed',
             'guides/oembed',
             'guides/server-session',
@@ -123,6 +124,7 @@ export default defineConfig({
           label: 'SDK Reference',
           items: [
             'sdk-reference/javascript',
+            'sdk-reference/character',
             'sdk-reference/svelte',
             { label: 'React Component', link: '/avatar-experiences/react/' },
             'sdk-reference/web-component'
