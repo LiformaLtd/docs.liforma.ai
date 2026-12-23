@@ -37,7 +37,7 @@ Omit both launch options for browser-only access. A failed server launch never r
 - `on('started', handler)` returns an unsubscribe function. The player can require a user gesture. Attaching again to the same element reuses the mount. Create a new handle to switch projects.
 - `await speaker.speak(text)` uses the saved voice and project speech pipeline. No microphone or managed agent runs.
 - `await speaker.play({ data, encoding: 'audio/wav' })` accepts encoded bytes or a Blob. Raw PCM uses `{ data, format: { encoding: 'pcm_s16le', sampleRate: 24000, channels: 1 } }`. Use `await speaker.play(track)` for an audio MediaStreamTrack.
-- `await speaker.interrupt()` stops speech. Use `await speaker.end()` for an orderly session end and `speaker.destroy()` to dispose of the mount and listeners.
+- `await speaker.interrupt()` stops speech. Use `await speaker.end()` to dispose of the mount and wait for the API to confirm closure. For synchronous unmount hooks, `speaker.destroy()` releases local resources immediately and requests closure in the background. Both use the signed launch from the original website, including for server-authenticated sessions. Keep the page open until `end()` resolves when confirmation matters.
 
 ## Usage and troubleshooting
 

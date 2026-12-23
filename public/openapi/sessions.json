@@ -361,6 +361,142 @@
 				}
 			}
 		},
+		"/v1/browser-sessions/end": {
+			"post": {
+				"summary": "Close a direct Character session from its original website",
+				"operationId": "endCharacterSession",
+				"parameters": [
+					{
+						"name": "Origin",
+						"in": "header",
+						"required": true,
+						"schema": {
+							"type": "string"
+						}
+					}
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"type": "object",
+								"properties": {
+									"launch": {
+										"type": "string",
+										"minLength": 1,
+										"maxLength": 524288
+									}
+								},
+								"required": [
+									"launch"
+								],
+								"additionalProperties": false
+							}
+						}
+					}
+				},
+				"responses": {
+					"204": {
+						"description": "Character session ended"
+					},
+					"403": {
+						"description": "Structured error",
+						"headers": {
+							"Liforma-Request-Id": {
+								"schema": {
+									"type": "string",
+									"example": "req_…"
+								},
+								"description": "Opaque request id for support / log correlation. Present on success and error."
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"error"
+									],
+									"properties": {
+										"error": {
+											"type": "object",
+											"required": [
+												"code",
+												"message",
+												"requestId"
+											],
+											"properties": {
+												"code": {
+													"type": "string",
+													"description": "Stable machine-readable code (SCREAMING_SNAKE).",
+													"example": "ORIGIN_NOT_ALLOWED"
+												},
+												"message": {
+													"type": "string"
+												},
+												"requestId": {
+													"type": "string",
+													"example": "req_…"
+												}
+											},
+											"additionalProperties": true
+										}
+									}
+								}
+							}
+						}
+					},
+					"503": {
+						"description": "Structured error",
+						"headers": {
+							"Liforma-Request-Id": {
+								"schema": {
+									"type": "string",
+									"example": "req_…"
+								},
+								"description": "Opaque request id for support / log correlation. Present on success and error."
+							}
+						},
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"required": [
+										"error"
+									],
+									"properties": {
+										"error": {
+											"type": "object",
+											"required": [
+												"code",
+												"message",
+												"requestId"
+											],
+											"properties": {
+												"code": {
+													"type": "string",
+													"description": "Stable machine-readable code (SCREAMING_SNAKE).",
+													"example": "ORIGIN_NOT_ALLOWED"
+												},
+												"message": {
+													"type": "string"
+												},
+												"requestId": {
+													"type": "string",
+													"example": "req_…"
+												}
+											},
+											"additionalProperties": true
+										}
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
 		"/v1/browser-sessions": {
 			"post": {
 				"summary": "Create a Session from the browser (Origin allowlist)",
@@ -2467,6 +2603,15 @@
 					{
 						"type": "object",
 						"properties": {
+							"target": {
+								"not": {}
+							},
+							"avatarId": {
+								"not": {}
+							},
+							"characterId": {
+								"not": {}
+							},
 							"consumerStart": {
 								"type": "boolean",
 								"const": true
@@ -2701,6 +2846,15 @@
 					{
 						"type": "object",
 						"properties": {
+							"target": {
+								"not": {}
+							},
+							"avatarId": {
+								"not": {}
+							},
+							"characterId": {
+								"not": {}
+							},
 							"consumerStart": {
 								"type": "boolean",
 								"const": true
