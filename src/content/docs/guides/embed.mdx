@@ -79,8 +79,18 @@ import { snippets } from '@lib/snippets';
 		</tbody>
 	</table>
 
-	<h2>HTML embed</h2>
+	<h2>HTML</h2>
+	<p>Choose HTML if your site accepts scripts. The preview shows an image and Play button. The player loads when someone selects Play. Experiences that require the hosted start screen provide an iframe in this tab.</p>
 	<CodeBlock code={snippets.htmlExperienceHelloWorld} lang="html" filename="index.html" />
+
+	<h2>iframe</h2>
+	<p>Use this when your site accepts iframes and blocks custom scripts. It loads the hosted player directly.</p>
+	<CodeBlock code={snippets.iframeHelloWorld} lang="html" />
+
+	<h2>Embed link</h2>
+	<p>Paste the public experience URL into Canva or another app that supports embedding from a link. The receiving app controls how it displays the link and whether microphone access is available.</p>
+	<CodeBlock code={snippets.embedLink} lang="text" />
+	<p><a href={snippets.examplesUrl}>Developer examples</a></p>
 
 	<h2>Svelte embed</h2>
 	<CodeBlock code={snippets.svelteHelloWorld} lang="svelte" />
@@ -96,7 +106,7 @@ import { snippets } from '@lib/snippets';
 	<p>The avatar fills its container. Set dimensions on the parent element:</p>
 	<CodeBlock
 		code={`<div class="avatar-stage">
-  <Experience experienceId="${snippets.experienceId}" />
+  <Experience experienceId="${snippets.experienceId}" preview />
 </div>
 
 `}
@@ -107,7 +117,7 @@ import { snippets } from '@lib/snippets';
 	<p>For immersive experiences, let the component fill the viewport:</p>
 	<CodeBlock
 		code={`<main style="width: 100vw; height: 100dvh;">
-  <Experience experienceId="${snippets.experienceId}" />
+  <Experience experienceId="${snippets.experienceId}" preview />
 </main>`}
 		lang="svelte"
 	/>

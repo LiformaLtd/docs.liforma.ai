@@ -30,6 +30,7 @@ Experience (exp_…) → mint → { session, launch } → @liforma/client → pl
 
 ## Start here
 
+- Use `preview` for a click-to-load Experience in HTML, React or Svelte. For direct iframes or URL embeds, see the [embed formats](https://docs.liforma.ai/guides/embed).
 - [Quick Start](https://docs.liforma.ai/getting-started/quick-start): install `@liforma/client`, embed with Svelte / React / web component
 - [Concepts](https://docs.liforma.ai/getting-started/concepts): Experience, Session Launch, SDK
 - [Introduction](https://docs.liforma.ai/getting-started/introduction)

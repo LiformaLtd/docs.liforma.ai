@@ -1,19 +1,16 @@
-const DEMO_EXPERIENCE_ID = 'exp_t0i7acmq';
+import { basicEmbed, experienceEmbedIframeSnippet, examplesUrl } from './embedSnippet';
+import { DEMO_EXPERIENCE_ID } from './navigation';
 
 export const snippets = {
 	experienceId: DEMO_EXPERIENCE_ID,
-
-	svelteHelloWorld: `<script>
-  import { Experience } from '@liforma/client/svelte';
-<\\/script>
-
-<Experience experienceId="${DEMO_EXPERIENCE_ID}" />`,
-
-	reactHelloWorld: `import { Experience } from '@liforma/client/react';
-
-export function Demo() {
-  return <Experience experienceId="${DEMO_EXPERIENCE_ID}" />;
-}`,
+	examplesUrl,
+	iframeHelloWorld: experienceEmbedIframeSnippet(DEMO_EXPERIENCE_ID),
+	embedLink: `https://www.liforma.ai/e/${DEMO_EXPERIENCE_ID.slice(4)}`,
+	svelteHelloWorld: basicEmbed('sveltekit', DEMO_EXPERIENCE_ID),
+	reactHelloWorld: basicEmbed('react-vite', DEMO_EXPERIENCE_ID),
+	nextHelloWorld: basicEmbed('nextjs', DEMO_EXPERIENCE_ID),
+	htmlExperienceHelloWorld: basicEmbed('vanilla', DEMO_EXPERIENCE_ID),
+	webComponentHelloWorld: basicEmbed('vanilla', DEMO_EXPERIENCE_ID),
 
 	nextjsSessionRoute: `import { createLiformaSessionRouteHandler } from '@liforma/client/next';
 
@@ -91,7 +88,7 @@ export function Lesson() {
     const utterance = await experience.stopListening();
     console.log(utterance.text);
   }
-<\\/script>
+</script>
 
 <Experience
   bind:this={experience}
@@ -111,7 +108,7 @@ export function Lesson() {
   function reportError(error: Error) {
     console.error(error);
   }
-<\\/script>
+</script>
 
 <Experience
   experienceId="${DEMO_EXPERIENCE_ID}"
@@ -122,17 +119,6 @@ export function Lesson() {
   onClose={(event) => console.log('Player closed', event)}
   onError={reportError}
 />`,
-
-	webComponentHelloWorld: `<script src="https://cdn.liforma.ai/sdk/v2/client.js"><\\/script>
-
-<liforma-experience experience-id="${DEMO_EXPERIENCE_ID}"></liforma-experience>`,
-
-	htmlExperienceHelloWorld: `<!-- Liforma SDK: registers <liforma-experience> and window.Liforma -->
-<script src="https://cdn.liforma.ai/sdk/v2/client.js"><\\/script>
-
-<div style="width: 100%; min-height: 480px;">
-  <liforma-experience experience-id="${DEMO_EXPERIENCE_ID}"></liforma-experience>
-</div>`,
 
 	sveltePresenterSpeech: `<script lang="ts">
   import {
@@ -145,7 +131,7 @@ export function Lesson() {
   async function speakIntro() {
     await experience?.speech.speak({ text: 'Hello! Welcome to the lesson.' });
   }
-<\\/script>
+</script>
 
 <Experience
   bind:this={experience}
@@ -167,7 +153,7 @@ export function Lesson() {
   async function speakPrompt() {
     await experience?.speech.speak({ text: 'Your table is ready.' });
   }
-<\\/script>
+</script>
 
 <Experience
   bind:this={experience}
@@ -233,9 +219,9 @@ experience.on('message', (evt) => {
 
 await experience.attach({ container: '#voice-shell' });`,
 
-	cdnScriptTag: '<script src="https://cdn.liforma.ai/sdk/v2/client.js"><\\/script>',
+	cdnScriptTag: '<script src="https://cdn.liforma.ai/sdk/v2/client.js"></script>',
 
-	cdnScriptTagV2: '<script src="https://cdn.liforma.ai/sdk/v2/client.js"><\\/script>',
+	cdnScriptTagV2: '<script src="https://cdn.liforma.ai/sdk/v2/client.js"></script>',
 
 	jsListenToEvents: `import { Experience } from '@liforma/client';
 
@@ -911,7 +897,7 @@ async function finishPracticeTurn(line) {
     const utterance = await experience.stopListening();
     feedback = \`You said: \${utterance.text}\`;
   }
-<\\/script>
+</script>
 
 <Experience
   bind:this={experience}
@@ -1121,7 +1107,7 @@ export async function fetchProjectExperienceBySlug(fetchFn: typeof fetch, slug: 
   import { ExperienceThumbnail } from '@liforma/client/svelte/thumbnail';
 
   let { data } = $props();
-<\\/script>
+</script>
 
 <div class="gallery">
   {#each data.experiences as experience (experience.slug)}
@@ -1150,7 +1136,7 @@ export async function fetchProjectExperienceBySlug(fetchFn: typeof fetch, slug: 
 
 	svelteThumbnailHosted: `<script>
   import { ExperienceThumbnail } from '@liforma/client/svelte/thumbnail';
-<\\/script>
+</script>
 
 <ExperienceThumbnail
   experienceId={experience.experienceId}
@@ -1160,7 +1146,7 @@ export async function fetchProjectExperienceBySlug(fetchFn: typeof fetch, slug: 
 
 	svelteThumbnailHref: `<script>
   import { ExperienceThumbnail } from '@liforma/client/svelte/thumbnail';
-<\\/script>
+</script>
 
 <ExperienceThumbnail
   galleryThumb={experience.galleryThumb}
@@ -1170,7 +1156,7 @@ export async function fetchProjectExperienceBySlug(fetchFn: typeof fetch, slug: 
 
 	svelteThumbnailPresentational: `<script>
   import { ExperienceThumbnail } from '@liforma/client/svelte/thumbnail';
-<\\/script>
+</script>
 
 <a href="/experiences/{experience.slug}" aria-label={experience.title}>
   <ExperienceThumbnail galleryThumb={experience.galleryThumb} alt="" />
@@ -1190,7 +1176,7 @@ export function GalleryCard({ experience }) {
   );
 }`,
 
-	webComponentThumbnail: `<script type="module" src="https://cdn.liforma.ai/sdk/v2/thumbnail.js"><\\/script>
+	webComponentThumbnail: `<script type="module" src="https://cdn.liforma.ai/sdk/v2/thumbnail.js"></script>
 
 <liforma-experience-thumbnail
   experience-id="${DEMO_EXPERIENCE_ID}"
@@ -1199,7 +1185,7 @@ export function GalleryCard({ experience }) {
 ></liforma-experience-thumbnail>`,
 
 	htmlExperienceWidget: `<!-- Liforma SDK: registers <liforma-experience-widget> and window.Liforma -->
-<script src="https://cdn.liforma.ai/sdk/v2/client.js"><\\/script>
+<script src="https://cdn.liforma.ai/sdk/v2/client.js"></script>
 
 <!-- WordPress / CMS friendly: corner placement without host CSS -->
 <liforma-experience-widget
@@ -1266,7 +1252,7 @@ await conversation.attach({ container: '#avatar' });`,
 
 	webComponentCompat: '<liforma-convai agent-id="YOUR_AGENT_ID"></liforma-convai>',
 
-	elevenLabsWebComponent: `<script src="https://cdn.liforma.ai/sdk/v2/client.js"><\\/script>
+	elevenLabsWebComponent: `<script src="https://cdn.liforma.ai/sdk/v2/client.js"></script>
 <liforma-convai agent-id="YOUR_AGENT_ID"></liforma-convai>`,
 
 	errorResponse: `{

@@ -21,6 +21,8 @@ import { snippets } from '@lib/snippets';
 		<code>sessionEndpoint</code> / advanced <code>launch</code> for server-session flows).
 	</p>
 	<CodeBlock code={snippets.reactHelloWorld} lang="tsx" filename="Demo.tsx" />
+	<p>Use <code>preview</code> for a still image and Play button. For motion, use <code>{'preview={{ parallax: "idle" }}'}</code> to load the layers after page load when the browser is idle. Choose <code>immediate</code> to request the layers right away. Omit <code>preview</code> to load the player on mount.</p>
+	<p><a href={snippets.examplesUrl}>Developer examples</a></p>
 
 	<h2>Host-controlled speech and listening</h2>
 	<p>
