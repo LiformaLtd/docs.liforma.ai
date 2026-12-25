@@ -2,6 +2,13 @@
 
 Canonical docs: https://docs.liforma.ai/
 
+## Direct Character playback
+
+Use `Character.create({ projectId, characterId })` from `@liforma/client` for host-supplied text or audio. Attach to a container, wait for `started`, then use `speak(text)` or `play(audio)`. Destroy on unmount. Use Experience for managed conversation. Character sessions require project website permissions or an authorised same-origin server endpoint. Keep keys server-side. Never mix Character and Experience IDs or parse a launch.
+
+- https://docs.liforma.ai/guides/character/
+- https://docs.liforma.ai/sdk-reference/character/
+
 ## Getting Started
 - https://docs.liforma.ai/getting-started/introduction
 - https://docs.liforma.ai/getting-started/quick-start

@@ -5,6 +5,9 @@ description: "SessionLaunchResponse schema reference."
 
 import CodeBlock from '@components/CodeBlock.astro';
 
+<h2>Direct Character playback</h2>
+<p>Direct sessions have <code>session.target</code> set to <code>character</code>, <code>projectId</code> and <code>characterId</code>. They omit both Experience identifiers. Speech output indicates whether the saved voice can be used. See the <a href="/sdk-reference/character/">Character reference</a> for Set options and the <a href="/guides/character/">integration guide</a>. The Experience examples below use a separate request shape.</p>
+
 <h2>SessionLaunchResponse</h2>
 	<p>
 		Both <code>/v1/sessions</code> and <code>/v1/browser-sessions</code> return this shape
